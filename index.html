@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Ação - Próximas Etapas</title>
+    <!-- Tailwind CSS para Estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen p-4 md:p-8">
+
+    <!-- Header do Dashboard -->
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 mb-6">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Plano de Ação: Próximas Etapas</h1>
+                <p class="text-gray-500 mt-2 flex items-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4"></i> Reunião Método MAPA - PH Veículos & G30IA
+                </p>
+            </div>
+            
+            <div class="w-full md:w-64 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-600">Progresso Geral</span>
+                    <span id="progress-text" class="text-sm font-bold text-blue-600">0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de Tarefas Container -->
+    <div id="tasks-container" class="max-w-5xl mx-auto space-y-4">
+        <!-- Renderizado dinamicamente via JS -->
+    </div>
+
+    <!-- Modal de Vídeo -->
+    <div id="video-modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                    <i data-lucide="monitor-play" class="w-5 h-5 text-orange-500"></i>
+                    <span id="video-title">Título do Vídeo</span>
+                </h3>
+                <button onclick="fecharVideo()" class="p-1 hover:bg-gray-200 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-6 h-6 text-gray-500"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-black aspect-video flex items-center justify-center relative">
+                <video id="video-player" src="" controls autoplay class="max-h-[60vh] w-full">
+                    O seu navegador não suporta a reprodução de vídeo.
+                </video>
+            </div>
+            <div class="p-4 bg-gray-50 text-sm text-gray-600 border-t border-gray-100">
+                <p><strong>Ficheiro:</strong> <span id="video-url-text"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Script (Conteúdo do PDF) -->
+    <div id="script-modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50 rounded-t-2xl">
+                <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-green-600"></i>
+                    Script MAPA - Rotina Diária de Resgate
+                </h3>
+                <button onclick="fecharScript()" class="p-1 hover:bg-gray-200 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-6 h-6 text-gray-500"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto bg-white text-sm text-gray-700 space-y-6 custom-scrollbar">
+                <section class="bg-blue-50 p-5 rounded-xl border border-blue-100">
+                    <h4 class="font-bold text-blue-800 text-lg mb-4">Acelerador da Rotina Diária de Sucesso</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="bg-blue-600 text-white font-bold px-2.5 py-1 rounded-md text-xs mt-0.5">1</span>
+                            <p><strong>3 ligações tradicionais:</strong> Ligações seguidas até cair na caixa postal, uma atrás da outra para ativar o gatilho de urgência e fazer o cliente atender.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-blue-600 text-white font-bold px-2.5 py-1 rounded-md text-xs mt-0.5">2</span>
+                            <p><strong>1 chamada de vídeo:</strong> Para ativar o gatilho de quebra de padrão.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-blue-600 text-white font-bold px-2.5 py-1 rounded-md text-xs mt-0.5">3</span>
+                            <div>
+                                <strong>1 mensagem de vídeo estilo 'bolinha' com a frase:</strong>
+                                <p class="italic mt-2 bg-white p-3 rounded-lg border border-blue-200 text-gray-700 font-medium shadow-sm">"[Nome do cliente], me ajuda aqui... te liguei agora a pouco 3x porque vi que você clicou no anúncio do carro/moto da [nome da loja], mas não sei se você já comprou o seu veículo ou se está na busca da melhor condição. Consegue me dar um retorno?"</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-blue-600 text-white font-bold px-2.5 py-1 rounded-md text-xs mt-0.5">4</span>
+                            <div>
+                                <strong>1 áudio mudo de 10 segundos no WhatsApp</strong> (após 3 horas sem resposta) acompanhado da mensagem de texto:
+                                <p class="italic mt-2 bg-white p-3 rounded-lg border border-blue-200 text-gray-700 font-medium shadow-sm">"[Nome do cliente] você acha que faz sentido para você?"</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h4 class="font-bold text-gray-900 text-xl mb-5 border-b pb-2">Passo a Passo do Atendimento</h4>
+                    <div class="space-y-5">
+                        <div class="border-l-4 border-green-500 pl-4 py-1">
+                            <h5 class="font-bold text-gray-800 text-base">1. Apresentação (com energia e tom amigável)</h5>
+                            <p class="italic text-gray-600 mt-2">"Oi, aqui é o [Seu Nome] da [NOME DA LOJA], loja de seminovos em [Bairro/Cidade]. Você pode me ajudar bem rápido? Vi que você clicou em um dos nossos anúncios mostrando interesse num dos nossos carros..."</p>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4 py-1">
+                            <h5 class="font-bold text-gray-800 text-base">2. Diagnóstico direto (tom firme e objetivo)</h5>
+                            <p class="italic text-gray-600 mt-2">"[Nome do cliente], você chegou a comprar o seu carro/moto ou ainda está a procurar a melhor condição?"</p>
+                        </div>
+                        <div class="border-l-4 border-yellow-5
